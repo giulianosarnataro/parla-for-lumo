@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parla · pannello</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Parla</span>
+        <span class="brand-sub">per Lumo · non ufficiale</span>
+      </div>
+      <span id="lumo-pill" class="pill pill-off" title="Stato del collegamento con la scheda di Lumo">Lumo: non collegato</span>
+    </header>
+
+    <section class="stage" aria-live="polite">
+      <div id="orb" class="orb" data-state="loading">
+        <div id="ring" class="ring"></div>
+        <div class="core"></div>
+      </div>
+      <div id="state-label" class="state-label">Caricamento modelli…</div>
+      <div id="state-hint" class="state-hint">Whisper e la voce vengono caricati in locale</div>
+    </section>
+
+    <div class="actions">
+      <button id="btn-listen" class="btn btn-primary" disabled>Avvia ascolto</button>
+      <button id="btn-stop" class="btn btn-ghost" title="Ferma subito la lettura">Stop lettura</button>
+    </div>
+
+    <details class="settings" open>
+      <summary>Impostazioni</summary>
+
+      <label class="field">
+        <span>Microfono</span>
+        <select id="sel-input"></select>
+      </label>
+      <label class="field">
+        <span>Uscita audio</span>
+        <select id="sel-output"></select>
+      </label>
+      <label class="field">
+        <span>Riconoscimento vocale</span>
+        <select id="sel-stt"></select>
+      </label>
+      <label class="field">
+        <span>Voce</span>
+        <div class="row">
+          <select id="sel-voice"></select>
+          <button id="btn-test" class="btn btn-small" type="button">Prova</button>
+        </div>
+      </label>
+      <label class="field">
+        <span>Velocità di lettura <output id="out-rate">1.0×</output></span>
+        <input id="rng-rate" type="range" min="0.6" max="1.8" step="0.05" value="1">
+      </label>
+      <label class="field">
+        <span>Sensibilità microfono <output id="out-vad">0.50</output></span>
+        <input id="rng-vad" type="range" min="0.2" max="0.95" step="0.05" value="0.5">
+        <div class="meter"><div id="meter-bar"></div></div>
+      </label>
+      <label class="field">
+        <span>Attesa di fine frase <output id="out-sil">0,6 s</output></span>
+        <input id="rng-sil" type="range" min="300" max="1500" step="50" value="600">
+        <small class="help">Più è bassa, prima parte la domanda; troppo bassa e una pausa a metà frase la invia a metà.</small>
+      </label>
+
+      <fieldset class="field">
+        <legend>Interrompere Lumo mentre risponde</legend>
+        <div class="seg seg-4" role="radiogroup">
+          <label><input type="radio" name="barge" value="keyword"><span>Con «stop»</span></label>
+          <label><input type="radio" name="barge" value="off"><span>Mai</span></label>
+          <label><input type="radio" name="barge" value="headphones"><span>Cuffie</span></label>
+          <label><input type="radio" name="barge" value="speakers"><span>Casse</span></label>
+        </div>
+        <small class="help" id="barge-help"></small>
+      </fieldset>
+
+      <label class="check"><input id="chk-confirm" type="checkbox"> Conferma prima dell'invio: il testo dettato resta nella casella di Lumo e lo invii tu</label>
+      <label class="check"><input id="chk-typed" type="checkbox"> Leggi anche le risposte ai messaggi che scrivo in Lumo</label>
+      <label class="check"><input id="chk-wake" type="checkbox"> Invia solo le frasi che iniziano con «Lumo»</label>
+      <label class="check"><input id="chk-stop-lumo" type="checkbox"> Ferma la generazione di Lumo quando lo interrompo</label>
+      <label class="check"><input id="chk-debug" type="checkbox"> Evidenzia nella pagina di Lumo gli elementi rilevati</label>
+    </details>
+
+    <section class="log-wrap">
+      <div id="log" class="log"></div>
+      <form id="form-text" class="send">
+        <input id="inp-text" type="text" placeholder="Scrivi per provare senza microfono…" autocomplete="off">
+        <button class="btn btn-small" type="submit">Invia</button>
+      </form>
+    </section>
+
+    <footer class="credits">
+      Voce: <a href="https://github.com/kyutai-labs/pocket-tts" target="_blank" rel="noopener">Pocket TTS</a> di Kyutai Labs
+      (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) ·
+      Riconoscimento: Whisper (OpenAI, MIT) · Strumento non ufficiale, non affiliato a Proton.
+    </footer>
+
+    <div id="toast" class="toast" role="alert" hidden></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

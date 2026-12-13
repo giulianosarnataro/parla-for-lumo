@@ -1,0 +1,5 @@
+# Opzionale: motore TTS Kokoro-82M (più naturale, ma richiede PyTorch, ~2 GB)
+# Installa prima PyTorch adatto al tuo sistema: https://pytorch.org/get-started/locally/
+kokoro>=0.9.4
+soundfile
+huggingface_hub

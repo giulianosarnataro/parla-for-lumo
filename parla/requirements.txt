@@ -1,0 +1,23 @@
+# Parla — dipendenze (Python 3.10 – 3.12)
+#
+# PRIMA installa PyTorch in versione solo-CPU (più leggera, ~200 MB):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# poi:
+#   pip install -r requirements.txt
+
+fastapi>=0.110
+uvicorn[standard]>=0.29      # include il supporto WebSocket
+numpy>=1.24
+sounddevice>=0.4.6           # PortAudio: microfono e altoparlanti
+soxr>=0.3.7                  # ricampionamento audio
+onnxruntime>=1.17            # Silero VAD (e Piper)
+huggingface_hub>=0.23        # download dei modelli
+
+# Riconoscimento vocale
+openvino-genai>=2026.1       # Whisper large-v3-turbo su grafica Intel (Iris Xe / Arc) o CPU
+faster-whisper>=1.1          # alternativa (CPU o GPU NVIDIA)
+
+# Sintesi vocale
+pocket-tts>=4.0.1            # Kyutai Pocket TTS: voce italiana naturale su CPU (usa PyTorch)
+
+# Le voci Piper sono facoltative e hanno licenza GPL-3.0: requirements-piper.txt
