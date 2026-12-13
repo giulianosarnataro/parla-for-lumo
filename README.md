@@ -98,60 +98,6 @@ Per **aggiornare**, estrai la nuova versione sopra quella vecchia (`.venv`,
 c'è già. Opzioni: `INSTALLA.bat -Piper` installa anche Piper (licenza GPL-3.0) e le sue voci di riserva,
 `INSTALLA.bat -SkipModels` salta i modelli.
 
-## Pubblicare su GitHub
-
-Il repository è già pronto:
-- `.gitignore` esclude modelli, ambiente Python, impostazioni e log personali;
-- `LICENSE` (MIT), `THIRD_PARTY_NOTICES.md`, `PRIVACY.md` e `README.en.md`
-  sono in inglese o bilingui;
-- `.github/workflows/checks.yml` controlla a ogni modifica la sintassi di
-  Python e JavaScript, esegue i test e verifica che il pacchetto per lo store
-  si costruisca.
-
-```
-git init
-git add .
-git commit -m "Parla 3.0"
-git branch -M main
-git remote add origin https://github.com/<tuo-utente>/parla-for-lumo.git
-git push -u origin main
-```
-
-Dopo la pubblicazione puoi aggiungere `"homepage_url": "https://github.com/<tuo-utente>/parla-for-lumo"`
-in `extension/manifest.json`.
-
-La chiave pubblica in `manifest.json` (campo `key`) serve solo a fissare l'ID
-della versione caricata a mano. Non è un segreto e si può pubblicare.
-
-## Pubblicare sul Chrome Web Store
-
-1. `python scripts/build_store_package.py` crea
-   `dist/parla-chrome-web-store.zip`, senza il campo `key` perché lo store
-   assegna il proprio ID.
-2. Registrati nella *Chrome Web Store Developer Dashboard* (quota una tantum di
-   5 dollari) e carica lo zip.
-3. Copia nella dashboard i testi pronti in **`store/LISTING.md`**: descrizioni
-   in italiano e inglese, scopo unico, giustificazione di ogni permesso,
-   dichiarazioni sull'uso dei dati e note per la revisione. Le immagini sono in
-   `store/`:
-   - `screenshot-1280x800.png`
-   - `promo-440x280.png`
-
-   L'icona è `extension/icons/icon128.png`.
-4. Come informativa sulla privacy indica il link a `PRIVACY.md` nel tuo
-   repository GitHub.
-5. Dopo l'approvazione aggiungi l'ID assegnato dallo store come nuova riga in
-   `extension/extension-id.txt` e rilancia `INSTALLA.bat`, così anche la
-   versione dello store può avviare il programma locale.
-
-Nome e descrizione dell'estensione sono in `extension/_locales/` (italiano e
-inglese). Il nome segue le regole sui marchi: un nome proprio ("Parla"), "per
-Lumo" solo per indicare la compatibilità e "non ufficiale" per non suggerire
-un'approvazione di Proton.
-
-Anche con l'estensione sullo store, chi la usa deve eseguire `INSTALLA.bat`:
-un'estensione non può installare Python né scaricare i modelli da sola.
-
 ## Passare da "Lumo Voice" (2.x) a Parla (3.0)
 
 L'ID dell'estensione non cambia. Cambiano invece il nome del programma locale
